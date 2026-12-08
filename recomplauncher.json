@@ -3,27 +3,30 @@
   "format": 1,
   "name": "inFAMOUS First Light PC",
   "repo": "VantageEX/infamous-first-light-pc",
-  "game": {
-    "kind": "folder",
-    "label": "Your dumped game folder of inFAMOUS First Light for PS4 (CUSA00897 or CUSA00575): the one with eboot.bin and sce_sys.",
-    "check": { "file": "eboot.bin" }
-  },
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your dumped game folder of inFAMOUS First Light for PS4 (CUSA00897 or CUSA00575): the one with eboot.bin and sce_sys.",
+      "formats": [{ "type": "folder" }],
+      "check": { "file": "eboot.bin", "ids": ["CUSA00897", "CUSA00575"] }
+    }
+  ],
   "start": {
     "program": ["inFAMOUS First Light.exe", "inFAMOUS First Light"],
-    "args": ["--play", "--game", "{game}"],
-    "env": { "FL_DATA_DIR": "{install}/data" }
+    "args": ["--play", "--game={input:game}"],
+    "env": { "FL_DATA_DIR": "{data}" }
   },
   "config": [
     {
       "id": "main",
       "format": "ini",
-      "file": [{ "path": "{install}/data/tlg.ini" }]
+      "file": [{ "path": "{data}/tlg.ini" }]
     }
   ],
-  "saves": ["{install}/data/user"],
+  "saves": ["{data}/user"],
   "folders": {
-    "saves": [{ "path": "{install}/data/user" }],
-    "logs": [{ "path": "{install}/data/logs" }]
+    "saves": [{ "path": "{data}/user" }],
+    "logs": [{ "path": "{data}/logs" }]
   },
   "settings": [
     {
