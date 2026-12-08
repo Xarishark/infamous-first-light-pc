@@ -31,6 +31,9 @@ PROBE = 'port/out/tlg-probe' + ('.exe' if WINDOWS else '')
 STAGE = REPO / '.update'             # the download and the unpacked package, beside the old one
 BACKUP = REPO / '.update-backup'     # the replaced files while the helper runs
 CHUNK = 1 << 20
+# RecompLauncher installs and updates the package itself (it sets RECOMPLAUNCHER=1 for what it
+# starts): no update check, no update button and no install in place there.
+MANAGED = os.environ.get('RECOMPLAUNCHER') == '1'
 
 
 class UpdateError(Exception):
@@ -408,15 +411,20 @@ class Updater(QObject):
             self.notice.emit(self.t()('update_done_title'), self.t()('update_done', version=installed_tag()), 'done')
         elif outcome.startswith('failed'):
             self.notice.emit(self.t()('update_failed_title'), outcome, 'warning')
-        if parse_version(installed_tag()) is None or os.environ.get('FL_UPDATE_CHECK') == '0':
+        if MANAGED or parse_version(installed_tag()) is None or os.environ.get('FL_UPDATE_CHECK') == '0':
             return
         self._check(manual=False)
+
+    @Property(bool, constant=True)
+    def managed(self):
+        """Started by RecompLauncher, which keeps the package up to date: no updates here."""
+        return MANAGED
 
     @Slot()
     def checkNow(self):
         """The Log page's button: the same look, and its result told in any case (up to date,
         offline, a build that cannot update itself)."""
-        if self._state in ('downloading', 'installing'):
+        if MANAGED or self._state in ('downloading', 'installing'):
             return
         self._check(manual=True)
 
@@ -437,6 +445,8 @@ class Updater(QObject):
 
     @Slot()
     def install(self):
+        if MANAGED:
+            return
         if self._state in ('downloading', 'installing') or not self.canInstall:
             self.openPage()
             return

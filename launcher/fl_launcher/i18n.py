@@ -95,6 +95,7 @@ STRINGS = {
     'update_failed_title': {'ru': 'Не удалось обновить', 'en': 'The update failed'},
     'update_close_game': {'ru': 'Закройте игру и попробуйте снова.', 'en': 'Close the game and try again.'},
     'update_check': {'ru': 'Проверить обновления лаунчера', 'en': 'Check for launcher updates'},
+    'update_managed': {'ru': 'Обновления устанавливает RecompLauncher', 'en': 'RecompLauncher keeps this up to date'},
     'update_none_title': {'ru': 'Обновлений нет', 'en': 'No updates'},
     'update_none': {'ru': 'Установлена последняя версия ({version}).', 'en': 'This is the latest version ({version}).'},
     'update_check_failed': {'ru': 'Не удалось проверить обновления', 'en': 'Could not check for updates'},

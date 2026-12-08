@@ -761,8 +761,8 @@ Item {
                         width: 58
                         height: 58
                         glyph: 'download'
-                        // with the launcher's own version
-                        tip: launcher.tr.update_check + ' · ' + (updater.installed !== '' ? updater.installed : launcher.tr.launcher_dev)
+                        // with the launcher's own version; under RecompLauncher it only says so
+                        tip: (updater.managed ? launcher.tr.update_managed : launcher.tr.update_check) + ' · ' + (updater.installed !== '' ? updater.installed : launcher.tr.launcher_dev)
                         onClicked: updater.checkNow()
                     }
                 }
