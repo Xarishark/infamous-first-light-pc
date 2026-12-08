@@ -26,11 +26,13 @@ def application(argv):
 
 
 def game_argument(argv):
-    """The folder after `--game` on the command line, or None."""
-    if '--game' not in argv:
-        return None
-    index = argv.index('--game') + 1
-    return argv[index] if index < len(argv) else None
+    """The folder of `--game <folder>` or `--game=<folder>` on the command line, or None."""
+    for index, arg in enumerate(argv):
+        if arg.startswith('--game='):
+            return arg[len('--game='):]
+        if arg == '--game':
+            return argv[index + 1] if index + 1 < len(argv) else None
+    return None
 
 
 def new_launcher(argv):
