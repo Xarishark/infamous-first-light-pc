@@ -37,7 +37,8 @@ def game_argument(argv):
 
 def new_launcher(argv):
     """The launcher, on the folder of `--game <folder>` when it is given (RecompLauncher, scripts
-    and shortcuts need not pick the folder in the window first)."""
+    and shortcuts need not pick the folder in the window first). After the application exists:
+    fonts.setup() reads its font database."""
     launcher = Launcher(fonts.setup())
     folder = game_argument(argv)
     if folder:
@@ -48,7 +49,7 @@ def new_launcher(argv):
 def create(argv, launcher=None):
     """(application, engine, launcher), the window already loaded (for `launcher` when given)."""
     app = application(argv)
-    launcher = launcher or Launcher(fonts.setup())
+    launcher = launcher or new_launcher(argv)
     updater = Updater(lambda: launcher.t, launcher.settings.folder, lambda: launcher.runner.running, launcher)
     updater.notice.connect(launcher.notice)
     launcher.textsChanged.connect(updater.changed)
@@ -63,7 +64,7 @@ def create(argv, launcher=None):
 
 
 def main():
-    app, _engine, _launcher = create(sys.argv, new_launcher(sys.argv))
+    app, _engine, _launcher = create(sys.argv)
     return app.exec()
 
 
