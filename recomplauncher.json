@@ -23,9 +23,9 @@
       "file": [{ "path": "{data}/tlg.ini" }]
     }
   ],
-  "saves": ["{data}/user"],
+  "saves": ["{data}/user/savedata", "{data}/user/trophies.txt"],
   "folders": {
-    "saves": [{ "path": "{data}/user" }],
+    "saves": [{ "path": "{data}/user/savedata" }],
     "logs": [{ "path": "{data}/logs" }]
   },
   "settings": [
