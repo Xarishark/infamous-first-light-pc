@@ -46,9 +46,9 @@ An unofficial native Windows port of **inFAMOUS First Light** (PS4). The game's 
 2. Start **inFAMOUS First Light.exe** and pick your game folder (the one with `eboot.bin` and `sce_sys`).
 3. Press **Play**. F10 shows the performance overlay, F9 the keys and mouse buttons held (for recordings and streams); Insert (or R3 + L2) opens the in-game menu.
 
-From v0.3.2 the launcher checks for a new release when it starts and installs it with one click; your saves and settings stay.
+From v0.3.2 the launcher checks for a new release when it starts and installs it with one click; your saves and settings stay. Started from RecompLauncher, it leaves updates to RecompLauncher.
 
-**Steam, Playnite, a shortcut:** `"inFAMOUS First Light.exe" --play` starts the game straight away with the launcher's settings, without its window (in Steam: add a non-Steam game, then Properties → Launch options: `--play`). If the game fails, the launcher opens on its log. `--game <folder>` (with or without `--play`) uses that game folder for the run, without changing the one picked in the launcher.
+**Steam, Playnite, a shortcut:** `"inFAMOUS First Light.exe" --play` starts the game straight away with the launcher's settings, without its window (in Steam: add a non-Steam game, then Properties → Launch options: `--play`). If the game fails, the launcher opens on its log. `--game <folder>` or `--game=<folder>` (with or without `--play`) uses that game folder for the run, without changing the one picked in the launcher.
 
 **Ultrawide (experimental):** launcher → Display → Picture shape: 21:9, 32:9 or "As the screen". The view widens at the sides and the HUD moves to the edges; the movies stay 16:9 with bars at the sides. The render size keeps the chosen resolution's height (at most 4K's pixel count). Environment variables for testing: `TLG_RENDER_SIZE=2560x1080` sets the size directly, `TLG_MOVIE_FIT=0` stretches the movies as before.
 
@@ -138,9 +138,9 @@ Where Windows' Segoe UI is missing (Linux, the Steam Deck) the launcher and the 
 2. Запустите **inFAMOUS First Light.exe** и выберите папку с игрой (в ней `eboot.bin` и `sce_sys`).
 3. Нажмите **«Играть»**. F10 показывает оверлей производительности, F9 — нажатые клавиши и кнопки мыши (для записи и стримов), Insert (или R3 + L2) открывает меню в игре.
 
-Начиная с v0.3.2 лаунчер при запуске проверяет новые релизы и ставит их в один клик; сохранения и настройки остаются.
+Начиная с v0.3.2 лаунчер при запуске проверяет новые релизы и ставит их в один клик; сохранения и настройки остаются. При запуске из RecompLauncher обновления ставит RecompLauncher.
 
-**Steam, Playnite, ярлык:** `"inFAMOUS First Light.exe" --play` сразу запускает игру с настройками лаунчера, без его окна (в Steam: «Добавить стороннюю игру», затем Свойства → Параметры запуска: `--play`). Если игра завершится с ошибкой, откроется лаунчер с журналом.
+**Steam, Playnite, ярлык:** `"inFAMOUS First Light.exe" --play` сразу запускает игру с настройками лаунчера, без его окна (в Steam: «Добавить стороннюю игру», затем Свойства → Параметры запуска: `--play`). Если игра завершится с ошибкой, откроется лаунчер с журналом. `--game <папка>` или `--game=<папка>` (с `--play` или без) берёт эту папку с игрой на один запуск, не меняя выбранную в лаунчере.
 
 **Ultrawide (экспериментально):** лаунчер → Экран → «Форма кадра»: 21:9, 32:9 или «Как у экрана». Обзор расширяется по бокам, интерфейс уходит к краям; ролики остаются 16:9 с полосами по бокам. Размер рендера берёт высоту выбранного разрешения (не больше пикселей 4K). Переменные окружения для проверки: `TLG_RENDER_SIZE=2560x1080` задаёт размер напрямую, `TLG_MOVIE_FIT=0` растягивает ролики, как раньше.
 
