@@ -14,7 +14,8 @@
   "start": {
     "program": ["inFAMOUS First Light.exe", "inFAMOUS First Light"],
     "args": ["--play", "--game={input:game}"],
-    "env": { "FL_DATA_DIR": "{data}" }
+    "env": { "FL_DATA_DIR": "{data}" },
+    "opens": "game"
   },
   "config": [
     {
@@ -112,5 +113,23 @@
   "actions": [
     { "id": "saves", "label": "Saves", "help": "Your saves.", "open": "saves" },
     { "id": "logs", "label": "Logs", "help": "The log of each run, the first place to look when something breaks.", "open": "logs" }
-  ]
+  ],
+  "system": {
+    "windows": {
+      "version": "10",
+      "graphics": { "vulkan": "1.3" },
+      "minimum": { "os": "Windows 10/11 64-bit" }
+    },
+    "linux": {
+      "glibc": "2.39",
+      "minimum": {
+        "os": "x86-64 with glibc 2.39 or newer (Ubuntu 24.04, Fedora 40, Arch, SteamOS 3.6 or newer)",
+        "gpu": "A Vulkan driver (Mesa RADV for AMD, the NVIDIA driver)"
+      }
+    },
+    "minimum": {
+      "cpu": "A CPU with AVX (Intel CPUs work: the AMD-only instructions the game uses are emulated)",
+      "gpu": "A Vulkan 1.3 GPU"
+    }
+  }
 }
